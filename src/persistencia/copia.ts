@@ -71,6 +71,7 @@ export function analizarCopia(texto: string, actual: EstadoApp, ahora: string): 
     if (!c || typeof c !== 'object' || c.formato !== FORMATO_COPIA) {
       return { ok: false, errores: ['No es una copia de esta app (falta formato «' + FORMATO_COPIA + '»).'] };
     }
+    if (c.schemaVersion === undefined || c.schemaVersion === null) return { ok: false, errores: ['La copia no indica su versión (falta «schemaVersion»).'] };
     if (c.schemaVersion !== 2) return { ok: false, errores: [`Versión de copia no soportada: ${String(c.schemaVersion)}.`] };
     const problemas = validarEstado(c.estado);
     if (problemas.length) return { ok: false, errores: ['La copia tiene datos inconsistentes:', ...problemas] };

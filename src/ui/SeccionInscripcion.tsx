@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ResultadoAccion } from '../app/servicioApp';
 import { formatearDuracion, formatearPrecio, NOMBRE_DIA, NOMBRE_FRANJA } from '../dominio/catalogo';
 import { buscarInscripcion, buscarServicio, emailYaAnotado, lugarEnFila, ocupadas, plazasRestantes, vigente } from '../dominio/consultas';
@@ -33,6 +33,14 @@ export function SeccionInscripcion({ fase, setFase }: { fase: Fase; setFase: (f:
   const [intentado, setIntentado] = useState(false);
   const [erroresMotor, setErroresMotor] = useState<ErroresCampos>({});
   const [aviso, setAviso] = useState<{ texto: string; reintentarBase?: boolean } | null>(null);
+  // Lleva el aviso a la vista: si falla el guardado al pulsar Confirmar (abajo),
+  // el aviso aparece arriba de la tarjeta y sin esto quedaba fuera de pantalla.
+  const refAviso = useRef<HTMLDivElement | HTMLParagraphElement | null>(null);
+  useEffect(() => {
+    if (!aviso || !refAviso.current) return;
+    refAviso.current.scrollIntoView?.({ block: 'center', behavior: 'smooth' });
+    refAviso.current.focus?.({ preventScroll: true });
+  }, [aviso]);
   const [confirmacion, setConfirmacion] = useState<Confirmacion | null>(null);
   const [enviando, setEnviando] = useState(false);
 
@@ -116,7 +124,7 @@ export function SeccionInscripcion({ fase, setFase }: { fase: Fase; setFase: (f:
             </h2>
             <p className="mt-1 text-sm text-stone-600">Los campos con * son obligatorios. Lo que escribís se guarda como borrador en este navegador.</p>
             {aviso && (
-              <p role="alert" className="mt-3 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+              <p ref={refAviso as React.RefObject<HTMLParagraphElement>} tabIndex={-1} role="alert" className="mt-3 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 focus:outline-none">
                 {aviso.texto}
               </p>
             )}
@@ -280,7 +288,7 @@ export function SeccionInscripcion({ fase, setFase }: { fase: Fase; setFase: (f:
             </h2>
             <p className="mt-1 text-sm text-stone-600">Todavía no ocupaste ningún lugar. Al confirmar se guarda una sola vez.</p>
             {aviso && (
-              <div role="alert" className="mt-3 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+              <div ref={refAviso as React.RefObject<HTMLDivElement>} tabIndex={-1} role="alert" className="mt-3 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 focus:outline-none">
                 <p>{aviso.texto}</p>
                 {aviso.reintentarBase && (
                   <button

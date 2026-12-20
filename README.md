@@ -5,8 +5,8 @@ Página informativa de una peluquería de barrio (Paraná, Argentina) con lista 
 - **Stack**: React 18 + TypeScript + Tailwind CSS 3 + Vite 5, el mismo de los proyectos Lovable. Pruebas con Vitest y Testing Library.
 - **Especificación de dominio**: [`docs/especificacion-dominio.md`](docs/especificacion-dominio.md)
 - **Resultados observados de las pruebas**: [`docs/resultados-pruebas.txt`](docs/resultados-pruebas.txt)
-- **Capturas a 360 px**: [`docs/capturas/`](docs/capturas/)
-- **URL de previsualización**: _pendiente de publicar (ver «Entrega»)_
+- **Capturas a 360 px**: [`00-pagina-completa-360.png`](00-pagina-completa-360.png), [`01-inicio-360.png`](01-inicio-360.png), [`02-errores-360.png`](02-errores-360.png), [`03-revision-360.png`](03-revision-360.png) y [`04-confirmacion-360.png`](04-confirmacion-360.png), en la raíz del repositorio
+- **URL de previsualización**: https://lista-espera-peluqueria-2.vercel.app/
 
 ---
 
@@ -46,7 +46,8 @@ src/
   app/            Capa de aplicación sin React: une motor + guardado (borrador, confirmación, restauración)
   ui/             Componentes React + Tailwind
 tests/            Vitest: dominio, persistencia, restauración, conciliación e interfaz
-docs/             Especificación de dominio, resultados de pruebas, capturas
+docs/             Especificación de dominio y resultados de pruebas
+*.png             Capturas a 360 px (en la raíz)
 ```
 
 La interfaz **nunca** toca localStorage ni decide reglas: todo cambio pasa por `ejecutar(estado, comando, ahora)` en `src/dominio/motor.ts`.
@@ -119,7 +120,7 @@ npm test                          # 57 pruebas en 7 archivos
 npx vitest run --reporter=verbose # con el nombre de cada prueba
 ```
 
-**Resultado observado** (9/12/2026, Node 22, Vitest 2.1.9): **7 archivos, 57 pruebas, 57 pasadas, 0 fallidas, 0 omitidas.** La salida completa está en [`docs/resultados-pruebas.txt`](docs/resultados-pruebas.txt). Además, se rompió adrede la regla del cupo de destino para comprobar que la prueba del reto falla cuando la regla no está (falló; luego se restauró).
+**Resultado observado** (20/12/2026, Node 22, Vitest 2.1.9): **7 archivos, 57 pruebas, 57 pasadas, 0 fallidas, 0 omitidas.** La salida completa está en [`docs/resultados-pruebas.txt`](docs/resultados-pruebas.txt). Además, se rompió adrede la regla del cupo de destino para comprobar que la prueba del reto falla cuando la regla no está (falló; luego se restauró).
 
 | Requisito de la suite | Dónde |
 |---|---|
@@ -141,7 +142,7 @@ npx vitest run --reporter=verbose # con el nombre de cada prueba
 | Mismo email no dos veces en el mismo servicio (sin espacios, minúsculas) | `dominio.reglas.test.ts`, `ui.test.tsx` |
 | Código E global y lugar en la fila del servicio | `dominio.reglas.test.ts`, `ui.test.tsx` |
 | Tras recargar, todo sigue igual | `persistencia.test.ts`; también verificado en Chrome real (captura) |
-| Uso cómodo a 360 px | Chrome sin interfaz a 360 × 780: `scrollWidth = 360` (sin desplazamiento horizontal), capturas en `docs/capturas/` |
+| Uso cómodo a 360 px | Chrome sin interfaz a 360 × 780: `scrollWidth = 360` (sin desplazamiento horizontal), capturas `0x-*-360.png` en la raíz |
 | Caso «Cupo por servicio y cambio de lista» | `dominio.cupo.test.ts` (fixture), `persistencia.test.ts` y `ui.test.tsx` (datos de la demo) |
 | Mismo id de comando: un efecto; otros datos: rechazo sin escrituras | `dominio.comandos.test.ts` |
 | Revisión desactualizada o requisito inválido conserva el estado y muestra la condición | `dominio.comandos.test.ts` |
@@ -197,6 +198,7 @@ Partiendo de los datos de la demo (revisión 9). Este mismo caso está automatiz
 - **Una sola escritura por operación.** Un `setItem` del estado completo: localStorage es síncrono y por clave, así que no puede quedar un estado parcial.
 - **El borrador va en una clave aparte.** No forma parte del estado confirmado, no ocupa plaza ni código y su fallo de guardado no bloquea nada.
 - **Datos dañados → modo protegido.** Nunca se sobrescribe lo que no se pudo leer o migrar.
+- **La página pública no lista nombres ni emails.** Las inscripciones guardadas en localStorage se muestran agregadas (lugares por servicio, resumen de ocupación y últimos movimientos). Cada persona ve solo su código y su lugar, por privacidad. El detalle nominal está en la clave de localStorage y en la copia JSON.
 
 ## Limitaciones de la demo
 
@@ -211,4 +213,4 @@ Partiendo de los datos de la demo (revisión 9). Este mismo caso está automatiz
 ## Entrega
 
 - Repositorio en GitHub o proyecto en Lovable compartido con `partners@kodarvia.com`.
-- URL de previsualización: _completar al publicar_.
+- URL de previsualización: https://lista-espera-peluqueria-2.vercel.app/

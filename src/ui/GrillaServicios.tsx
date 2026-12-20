@@ -44,7 +44,7 @@ export function GrillaServicios({ onElegir }: { onElegir: (servicioId: string) =
                     {quedan === 1 ? 'Queda 1 lugar' : `Quedan ${quedan} lugares`}
                   </span>
                 )}
-                <button type="button" className="btn-texto disabled:no-underline disabled:opacity-50" disabled={completa} onClick={() => onElegir(s.id)}>
+                <button type="button" className="btn-texto inline-flex min-h-[44px] items-center px-2 disabled:no-underline disabled:opacity-50" disabled={completa} onClick={() => onElegir(s.id)}>
                   Elegir
                 </button>
               </div>

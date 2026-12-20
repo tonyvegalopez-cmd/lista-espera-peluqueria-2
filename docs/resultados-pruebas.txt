@@ -1,8 +1,8 @@
 Comando: npm test -- --reporter=verbose
-Ejecutado: 2026-12-09 14:48 CET · Node v22.23.5 · Vitest 2.1.9
+Ejecutado: 2026-12-20 19:16 CET · Node v22.23.5 · Vitest 2.1.9
 
 
- RUN  v2.1.9 /home/claude/lista-espera
+ RUN  v2.1.9 /lista-espera-peluqueria-2
 
  ✓ tests/persistencia.test.ts > Datos sintéticos de la primera apertura > carga los cinco servicios y nueve inscripciones E-0001 a E-0009 con emails de example.com
  ✓ tests/persistencia.test.ts > Datos sintéticos de la primera apertura > el reto se puede reproducir con los datos de la demo (mover E-0002 de alisado a color)
@@ -64,6 +64,6 @@ Ejecutado: 2026-12-09 14:48 CET · Node v22.23.5 · Vitest 2.1.9
 
  Test Files  7 passed (7)
       Tests  57 passed (57)
-   Start at  14:48:06
-   Duration  6.19s (transform 346ms, setup 0ms, collect 806ms, tests 723ms, environment 3.22s, prepare 480ms)
+   Start at  19:16:23
+   Duration  5.60s (transform 302ms, setup 0ms, collect 626ms, tests 802ms, environment 2.86s, prepare 331ms)
 
