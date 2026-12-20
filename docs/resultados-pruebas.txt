@@ -1,0 +1,69 @@
+Comando: npm test -- --reporter=verbose
+Ejecutado: 2026-12-09 14:48 CET · Node v22.23.5 · Vitest 2.1.9
+
+
+ RUN  v2.1.9 /home/claude/lista-espera
+
+ ✓ tests/persistencia.test.ts > Datos sintéticos de la primera apertura > carga los cinco servicios y nueve inscripciones E-0001 a E-0009 con emails de example.com
+ ✓ tests/persistencia.test.ts > Datos sintéticos de la primera apertura > el reto se puede reproducir con los datos de la demo (mover E-0002 de alisado a color)
+ ✓ tests/persistencia.test.ts > Persistencia en localStorage > después de recargar, las inscripciones y los lugares restantes siguen iguales
+ ✓ tests/persistencia.test.ts > Persistencia en localStorage > el borrador tiene id temporal, versión de catálogo y fecha, y no ocupa plaza ni consume numeración
+ ✓ tests/persistencia.test.ts > Persistencia en localStorage > confirmar dos veces el mismo borrador guarda una sola vez
+ ✓ tests/persistencia.test.ts > Persistencia en localStorage > un fallo real del adaptador de guardado conserva el estado confirmado y el borrador
+ ✓ tests/persistencia.test.ts > Persistencia en localStorage > si localStorage tiene basura en la clave de la app, no la sobrescribe y entra en modo protegido
+ ✓ tests/persistencia.test.ts > Persistencia en localStorage > reiniciar la demo borra solo las claves de esta app
+ ✓ tests/persistencia.test.ts > Persistencia en localStorage > vaciar y llenar una lista (herramientas de prueba) dejan historial y respetan el tope
+ ✓ tests/persistencia.test.ts > Migración v1 → v2 > una migración válida preserva ids y códigos y deduce el orden de la fila por fecha
+ ✓ tests/persistencia.test.ts > Migración v1 → v2 > el repositorio migra la clave v1 al abrir, escribe v2 y deja la v1 sin tocar
+ ✓ tests/persistencia.test.ts > Migración v1 → v2 > una v1 con un solo registro inválido no migra nada (ni parcialmente)
+ ✓ tests/persistencia.test.ts > Migración v1 → v2 > una v1 que excede el tope de una lista o duplica un email en un servicio se rechaza
+ ✓ tests/persistencia.test.ts > Catálogo > si cambia el catálogo del código y es compatible, se aplica al abrir
+ ✓ tests/persistencia.test.ts > Catálogo > si el catálogo nuevo baja un tope por debajo de las inscripciones activas, se mantiene el anterior y avisa
+ ✓ tests/ui.test.tsx > Interfaz > muestra la grilla con lugares restantes y «Lista completa» deshabilitada en grilla y formulario
+ ✓ tests/ui.test.tsx > Interfaz > muestra el error debajo de cada campo inválido al intentar revisar
+ ✓ tests/ui.test.tsx > Interfaz > recorrido completo: formulario → revisión → Volver conserva → Confirmar → código y lugar; la grilla baja
+ ✓ tests/ui.test.tsx > Interfaz > el mismo email no puede anotarse dos veces en el mismo servicio
+ ✓ tests/ui.test.tsx > Interfaz > si falla el guardado avisa sin perder lo escrito, y al reintentar confirma una sola vez
+ ✓ tests/ui.test.tsx > Interfaz > reto desde la interfaz: mover E-0002 de alisado a color completo se rechaza y no cambia los contadores
+ ✓ tests/dominio.cupo.test.ts > Reto «Cupo por servicio y cambio de lista» > caso de aceptación: con color completo y una plaza en alisado, mover de alisado a color falla y deja todo intacto
+ ✓ tests/dominio.cupo.test.ts > Reto «Cupo por servicio y cambio de lista» > cuando el destino tiene lugar, reserva la plaza nueva y libera la anterior en una sola operación
+ ✓ tests/dominio.cupo.test.ts > Reto «Cupo por servicio y cambio de lista» > rechaza el cambio si quien lo pide no es la persona inscrita
+ ✓ tests/dominio.cupo.test.ts > Reto «Cupo por servicio y cambio de lista» > rechaza el cambio si el email ya está en la lista de destino
+ ✓ tests/dominio.cupo.test.ts > Reto «Cupo por servicio y cambio de lista» > rechaza mover al mismo servicio y a un servicio inexistente
+ ✓ tests/dominio.comandos.test.ts > Comandos repetidos (idempotencia) > el mismo id con los mismos datos produce un solo efecto y devuelve el mismo resultado
+ ✓ tests/dominio.comandos.test.ts > Comandos repetidos (idempotencia) > el mismo id con datos distintos se rechaza sin escrituras
+ ✓ tests/dominio.comandos.test.ts > Revisiones desactualizadas y requisitos inválidos > una revisión desactualizada conserva íntegro el estado y explica la condición
+ ✓ tests/dominio.comandos.test.ts > Revisiones desactualizadas y requisitos inválidos > un catálogo desactualizado (precios o topes cambiaron) se rechaza
+ ✓ tests/dominio.comandos.test.ts > Revisiones desactualizadas y requisitos inválidos > datos inválidos devuelven el error de cada campo y no escriben
+ ✓ tests/dominio.comandos.test.ts > Historial y ajustes > una corrección autorizada crea un ajuste vinculado y no reescribe la versión anterior
+ ✓ tests/dominio.comandos.test.ts > Historial y ajustes > sin autorización o sin motivo la corrección se rechaza
+ ✓ tests/dominio.comandos.test.ts > Historial y ajustes > cancelar libera la plaza y conserva el registro con su historial
+ ✓ tests/dominio.reglas.test.ts > Validación del formulario > marca cada campo inválido con su mensaje
+ ✓ tests/dominio.reglas.test.ts > Validación del formulario > acepta los límites exactos: nombre de 2 y de 60, comentario de 300
+ ✓ tests/dominio.reglas.test.ts > Validación del formulario > solo admite días de martes a sábado y franja mañana o tarde
+ ✓ tests/dominio.reglas.test.ts > Validación del formulario > normaliza el email sin espacios y en minúsculas
+ ✓ tests/dominio.reglas.test.ts > Cupos, códigos y lugar en la fila > las plazas restantes bajan apenas se confirma una inscripción
+ ✓ tests/dominio.reglas.test.ts > Cupos, códigos y lugar en la fila > el código E es global y el lugar en la fila es por servicio
+ ✓ tests/dominio.reglas.test.ts > Cupos, códigos y lugar en la fila > una lista que llega al tope rechaza nuevas inscripciones con «Lista completa»
+ ✓ tests/dominio.reglas.test.ts > Cupos, códigos y lugar en la fila > el mismo email no se anota dos veces en el mismo servicio (sin espacios y en minúsculas)
+ ✓ tests/dominio.reglas.test.ts > Cupos, códigos y lugar en la fila > un rechazo no consume numeración: el siguiente alta recibe el código siguiente al último emitido
+ ✓ tests/dominio.reglas.test.ts > Indicadores > no muestra 0 % cuando no hay inscripciones en un servicio
+ ✓ tests/dominio.reglas.test.ts > Indicadores > el resumen concilia con los registros
+ ✓ tests/restauracion.test.ts > Exportar copia JSON > la copia concilia con sus registros: huella y resumen recalculados coinciden
+ ✓ tests/restauracion.test.ts > Restaurar copia (validar antes de confirmar) > ida y vuelta: exportar, cambiar datos, restaurar → vuelven las inscripciones de la copia
+ ✓ tests/restauracion.test.ts > Restaurar copia (validar antes de confirmar) > rechaza texto que no es JSON y no restaura nada
+ ✓ tests/restauracion.test.ts > Restaurar copia (validar antes de confirmar) > rechaza JSON de otra app y no restaura nada
+ ✓ tests/restauracion.test.ts > Restaurar copia (validar antes de confirmar) > rechaza copia editada a mano (la huella no coincide) y no restaura nada
+ ✓ tests/restauracion.test.ts > Restaurar copia (validar antes de confirmar) > rechaza copia truncada y no restaura nada
+ ✓ tests/restauracion.test.ts > Restaurar copia (validar antes de confirmar) > rechaza una copia con huella recalculada pero con una lista por encima del tope (sin restauración parcial)
+ ✓ tests/restauracion.test.ts > Restaurar copia (validar antes de confirmar) > rechaza una copia cuyo resumen no concilia con sus registros
+ ✓ tests/restauracion.test.ts > Restaurar copia (validar antes de confirmar) > acepta un estado v1 y lo migra antes de restaurar
+ ✓ tests/restauracion.test.ts > Restaurar copia (validar antes de confirmar) > si los datos cambiaron entre validar y confirmar, la restauración se rechaza
+ ✓ tests/restauracion.test.ts > Restaurar copia (validar antes de confirmar) > si falla el guardado al restaurar, el estado actual queda intacto
+ ✓ tests/conciliacion.test.ts > Conciliación manual del README > alta de Nora en alisado y cambio de Martina (E-0002) a reflejos
+
+ Test Files  7 passed (7)
+      Tests  57 passed (57)
+   Start at  14:48:06
+   Duration  6.19s (transform 346ms, setup 0ms, collect 806ms, tests 723ms, environment 3.22s, prepare 480ms)
+
